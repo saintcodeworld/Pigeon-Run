@@ -18,7 +18,7 @@ const GAME_CONFIG = {
     [CaptchaDifficulty.HARD]: { speed: 8, gravity: 0.7, jumpStrength: -18, gapMin: 100, gapMax: 220, winScore: 2000 },
 };
 
-const CHARACTER_SIZE = 240;
+const CHARACTER_SIZE = 288; // 1.2x bigger (was 240)
 const OBSTACLE_WIDTH = 40;
 const OBSTACLE_HEIGHT = 60;
 
@@ -100,7 +100,7 @@ const CaptchaChallenge: React.FC<CaptchaChallengeProps> = ({ onVerify, onSuccess
 
         // Load Character sprite (animated GIF)
         const charImg = new Image();
-        charImg.src = '/character.gif';
+        charImg.src = '/pigeon.png';
         charImg.onload = () => { characterSpriteRef.current = charImg; };
 
         // Load Mars background
@@ -558,17 +558,38 @@ const CaptchaChallenge: React.FC<CaptchaChallengeProps> = ({ onVerify, onSuccess
             )}
 
             {/* Animated Character GIF Overlay */}
+            {/* Running animation (shown when grounded) */}
             <img
-                src="/character.gif"
-                alt="Character"
+                src="/pigeon.png"
+                alt="Character Running"
                 className="absolute pointer-events-none"
                 style={{
                     left: characterPosition.x,
                     top: characterPosition.y,
                     width: CHARACTER_SIZE,
                     height: CHARACTER_SIZE,
-                    filter: characterPosition.grounded ? 'none' : 'drop-shadow(0 8px 4px rgba(0,0,0,0.3))',
-                    transition: 'filter 0.1s ease',
+                    filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.2))',
+                    transform: 'rotate(0deg) scale(1)',
+                    transformOrigin: 'center bottom',
+                    opacity: characterPosition.grounded ? 1 : 0,
+                    transition: 'opacity 0.1s ease-out',
+                }}
+            />
+            {/* Jump animation (shown when in air - pressing space) */}
+            <img
+                src="/pigeon.png"
+                alt="Character Jumping"
+                className="absolute pointer-events-none"
+                style={{
+                    left: characterPosition.x,
+                    top: characterPosition.y,
+                    width: CHARACTER_SIZE,
+                    height: CHARACTER_SIZE,
+                    filter: 'drop-shadow(0 12px 8px rgba(0,0,0,0.4))',
+                    transform: 'rotate(-15deg) scaleY(1.1) scaleX(0.95)',
+                    transformOrigin: 'center bottom',
+                    opacity: characterPosition.grounded ? 0 : 1,
+                    transition: 'opacity 0.1s ease-out, transform 0.2s ease-out',
                 }}
             />
 

@@ -9,7 +9,7 @@ interface HeaderProps {
   onSettingsClick: () => void;
 }
 
-const mainLogo = '/download.png';
+const mainLogo = '/pigeon.png';
 
 const Header: React.FC<HeaderProps> = ({ status, onLogout, onSettingsClick }) => {
   const isActive = status === MinerStatus.MINING || status === MinerStatus.TAB_MINING;
